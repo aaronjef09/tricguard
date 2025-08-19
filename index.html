@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanza TricGuard – Home</title>
+  <style>
+    :root{
+      --primary:#083b6b; /* deep blue */
+      --accent:#facc15;  /* gold */
+      --danger:#c53030;  /* red */
+      --bg:#f5f5f5;
+      --text:#1f2937;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Arial, Helvetica, sans-serif;background:var(--bg);color:var(--text);}
+
+    /* UTIL */
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    .btn{display:inline-block;padding:12px 18px;border-radius:8px;font-weight:700;text-decoration:none}
+    .btn-primary{background:var(--accent);color:var(--primary)}
+    .btn-primary:hover{filter:brightness(0.95)}
+    .btn-outline{border:2px solid #fff;color:#fff}
+    .btn-outline:hover{background:rgba(255,255,255,0.1)}
+    .visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+    /* HEADER (Sticky) */
+    header.site-header{position:sticky;top:0;z-index:50;background:var(--primary);color:#fff;border-bottom:1px solid rgba(255,255,255,0.12)}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:56px;width:auto}
+    .brand-text h1{margin:0;font-size:18px;letter-spacing:.3px}
+    .brand-text p{margin:2px 0 0 0;font-size:12px;opacity:.9}
+
+    /* NAV */
+    nav.site-nav{display:flex;align-items:center}
+    nav.site-nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center;flex-wrap:wrap}
+    nav.site-nav a{color:#fff;font-weight:700;font-size:14px;text-decoration:none;padding:8px 0;position:relative}
+    nav.site-nav a:hover{color:var(--accent)}
+    nav.site-nav a.active{color:var(--accent)}
+
+    /* Mobile nav */
+    .menu-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;padding:8px 10px;border-radius:8px;font-weight:700}
+
+    @media (max-width:900px){
+      .menu-toggle{display:block}
+      nav.site-nav{position:absolute;right:20px;top:72px;background:#0a4f94;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);display:none;min-width:230px}
+      nav.site-nav.open{display:block}
+      nav.site-nav ul{flex-direction:column;gap:12px;padding:14px}
+      nav.site-nav a{width:100%;padding:10px 6px}
+    }
+
+    /* NOTICE BAR */
+    .notice{background:#0a4f94;color:#fff}
+    .notice .container{display:flex;gap:10px;align-items:center;justify-content:center;padding:8px 0;font-size:14px}
+    .badge{background:var(--accent);color:var(--primary);font-weight:800;padding:2px 8px;border-radius:999px;font-size:12px}
+
+    /* HERO */
+    .hero{background:linear-gradient(90deg, var(--primary), #0a4f94);color:#fff}
+    .hero-inner{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding:36px 0}
+    .hero h2{margin:0 0 8px 0;font-size:34px;line-height:1.2}
+    .hero p{margin:0 0 18px 0;font-size:16px;opacity:.95}
+    .cta-group{display:flex;gap:12px;flex-wrap:wrap}
+
+    /* Quick tools card (search/track) */
+    .quick-tools{background:#fff;color:var(--text);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:18px}
+    .quick-tools h3{margin:0 0 10px 0;color:var(--primary)}
+    .tool-row{display:flex;gap:8px;margin-bottom:10px}
+    .tool-row input{flex:1;padding:12px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
+    .tool-row button{padding:12px 14px;border:none;border-radius:8px;background:var(--primary);color:#fff;font-weight:700;cursor:pointer}
+    .tool-row button:hover{background:#0a4f94}
+    .tool-hint{font-size:12px;color:#6b7280}
+
+    @media (max-width:900px){
+      .hero-inner{grid-template-columns:1fr;gap:18px}
+    }
+
+    /* FEATURES GRID */
+    .features{padding:34px 0}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .card{grid-column:span 4;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:20px;transition:transform .15s ease, box-shadow .15s ease}
+    .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+    .card h3{margin:8px 0;color:var(--primary)}
+    .card p{margin:0 0 14px 0;color:#475569;font-size:14px}
+    .card .card-link{display:inline-block;background:var(--primary);color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:700}
+    .card .card-link:hover{background:#0a4f94}
+    @media (max-width:1000px){.card{grid-column:span 6}}
+    @media (max-width:640px){.card{grid-column:span 12}}
+
+    /* HOW IT WORKS */
+    .how{background:#ffffff}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:12px}
+    .step{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:16px}
+    .step .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--accent);color:var(--primary);font-weight:800;margin-right:8px}
+
+    /* ANNOUNCEMENTS */
+    .ann{background:#fff}
+    .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:10px}
+    .alert{border-left:6px solid var(--primary);background:#f8fafc;border-radius:8px;padding:12px 14px}
+    .alert strong{color:var(--primary)}
+
+    /* FOOTER */
+    footer{background:#fff;border-top:1px solid #e5e7eb;margin-top:36px}
+    .footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px;padding:22px 0;font-size:14px}
+    .footer-inner h4{margin:0 0 10px 0;color:var(--primary)}
+    .muted{color:#6b7280}
+    .footbar{background:#fff;text-align:center;color:#444;padding:12px 0;border-top:1px solid #eee;font-size:13px}
+    @media (max-width:900px){.footer-inner{grid-template-columns:1fr}}
+
+    /* FOCUS STATES */
+    a:focus, button:focus, input:focus{outline:3px solid rgba(250,204,21,0.9);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <a class="visually-hidden" href="#main">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="container topbar">
+      <div class="brand">
+        <img src="logo.png" alt="Municipality of Tanza Logo" />
+        <div class="brand-text">
+          <h1>MUNICIPALITY OF TANZA</h1>
+          <p>Official Website of the Municipal Government of Tanza · Province of Cavite</p>
+        </div>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-controls="primary-navigation" aria-expanded="false">Menu</button>
+
+      <nav class="site-nav" id="primary-navigation" role="navigation" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="apply.html">Apply Franchise</a></li>
+          <li><a href="renew.html">Renew Franchise</a></li>
+          <li><a href="complaints.html">Complaints</a></li>
+          <li><a href="toda.html">TODA Dashboard</a></li>
+          <li><a href="municipal.html">Municipal Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Notice Bar -->
+  <div class="notice" role="status">
+    <div class="container"><span class="badge">NOTICE</span> Franchise renewal period is ongoing. Please renew on or before the posted deadline.</div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <h2>TricGuard: Safer, Faster, and Transparent Tricycle Services for Tanza</h2>
+        <p>Apply and renew franchises online, file complaints, and track status with ease. Built for commuters, operators, TODA, and the LGU.</p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="apply.html">Apply for Franchise</a>
+          <a class="btn btn-outline" href="renew.html">Renew Franchise</a>
+        </div>
+      </div>
+
+      <!-- Quick Tools -->
+      <div class="quick-tools" aria-labelledby="quickToolsTitle">
+        <h3 id="quickToolsTitle">Quick Tools</h3>
+        <div class="tool-row">
+          <input id="trackInput" type="text" placeholder="Enter Complaint Tracking No." aria-label="Complaint tracking number" />
+          <button type="button" onclick="quickTrack()">Check Status</button>
+        </div>
+        <div class="tool-row">
+          <input id="franchiseInput" type="text" placeholder="Enter Franchise No." aria-label="Franchise number" />
+          <button type="button" onclick="quickFranchise()">Lookup</button>
+        </div>
+        <div class="tool-hint">Tip: You may also visit the dedicated pages for more options.</div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- Feature Cards -->
+    <section class="features">
+      <div class="container">
+        <div class="grid">
+          <article class="card">
+            <h3>Apply for Franchise</h3>
+            <p>Submit requirements and start your application online. Get notifications and track your status.</p>
+            <a class="card-link" href="apply.html">Start Application</a>
+          </article>
+
+          <article class="card">
+            <h3>Renew Franchise</h3>
+            <p>Keep your records updated and avoid penalties. Upload documents and receive reminders.</p>
+            <a class="card-link" href="renew.html">Renew Now</a>
+          </article>
+
+          <article class="card">
+            <h3>File a Complaint</h3>
+            <p>Report overcharging, unsafe driving, or other concerns. Your report helps keep Tanza safe.</p>
+            <a class="card-link" href="complaints.html">File Complaint</a>
+          </article>
+
+          <article class="card">
+            <h3>Track Complaint</h3>
+            <p>Already submitted a report? Check the latest status and updates using your tracking number.</p>
+            <a class="card-link" href="#" onclick="quickTrack(true)">Track Now</a>
+          </article>
+
+          <article class="card">
+            <h3>TODA Dashboard</h3>
+            <p>For TODA officers: view members, applications, renewals, and assigned complaints.</p>
+            <a class="card-link" href="toda.html">Open TODA</a>
+          </article>
+
+          <article class="card">
+            <h3>Municipal Monitoring</h3>
+            <p>For LGU administrators: monitor all TODAs, complaints, and franchise activities.</p>
+            <a class="card-link" href="municipal.html">Open Dashboard</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how">
+      <div class="container" style="padding:22px 0 10px;">
+        <h3 style="color:var(--primary);margin:0 0 8px 0">How TricGuard Works</h3>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><strong>Create / Log in</strong><div class="muted">Use any device to access the portal.</div></div>
+          <div class="step"><span class="num">2</span><strong>Submit</strong><div class="muted">Apply/renew or file a complaint with complete details.</div></div>
+          <div class="step"><span class="num">3</span><strong>Track</strong><div class="muted">Get updates and view your status online.</div></div>
+          <div class="step"><span class="num">4</span><strong>Resolve</strong><div class="muted">LGU and TODA coordinate to resolve items.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Announcements -->
+    <section class="ann">
+      <div class="container" style="padding:22px 0 26px;">
+        <h3 style="color:var(--primary);margin:0 0 8px 0">Announcements</h3>
+        <div class="list">
+          <div class="alert"><strong>System Maintenance:</strong> Scheduled downtime this Saturday 10:00 PM – 11:00 PM.</div>
+          <div class="alert"><strong>Renewal Advisory:</strong> Please prepare updated OR/CR and barangay clearance before renewing.</div>
+          <div class="alert"><strong>Reminder:</strong> Only registered tricycles are allowed to operate in designated routes.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <h4>Municipal Tricycle Regulatory Office (MTRO)</h4>
+        <div class="muted">For assistance with applications, renewals, and complaints.</div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <div><a href="apply.html">Apply Franchise</a></div>
+        <div><a href="renew.html">Renew Franchise</a></div>
+        <div><a href="complaints.html">File Complaint</a></div>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <div class="muted">FAQs • Requirements • Support Desk</div>
+      </div>
+    </div>
+    <div class="footbar">© 2025 by LGU TANZA | TricGuard System</div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const menuBtn = document.getElementById('menuToggle');
+    const nav = document.getElementById('primary-navigation');
+    menuBtn.addEventListener('click', ()=>{
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Active link highlight based on current filename
+    (function setActiveNav(){
+      const path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      document.querySelectorAll('#primary-navigation a').forEach(a=>{
+        const href = a.getAttribute('href')?.toLowerCase();
+        if(href && path.endsWith(href)) a.classList.add('active');
+      });
+    })();
+
+    // Quick tools (placeholder demo). You can replace with a real endpoint or a dedicated track.html
+    function quickTrack(jump){
+      const input = document.getElementById('trackInput');
+      const val = (input?.value || '').trim();
+      if(jump && !val){
+        input?.focus();
+        return;
+      }
+      if(!val){ alert('Enter a complaint tracking number.'); return; }
+      // Redirect to a tracking page (recommended):
+      window.location.href = `track.html?ref=${encodeURIComponent(val)}`;
+    }
+    function quickFranchise(){
+      const val = document.getElementById('franchiseInput').value.trim();
+      if(!val){ alert('Enter a franchise number.'); return; }
+      window.location.href = `apply.html?lookup=${encodeURIComponent(val)}`;
+    }
+  </script>
+</body>
+</html>

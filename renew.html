@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renew Franchise - Tanza TricGuard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+
+    /* HEADER */
+    header {
+      background-color: #083b6b;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .header-left img {
+      height: 70px;
+    }
+    .header-left h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .header-left p {
+      margin: 0;
+      font-size: 12px;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    nav a:hover {
+      color: #facc15;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    main h2 {
+      text-align: center;
+      font-size: 28px;
+      color: #083b6b;
+      margin-bottom: 20px;
+    }
+    main p {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 15px;
+    }
+
+    /* FORM */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    label {
+      font-weight: bold;
+      color: #083b6b;
+    }
+    input, select {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      width: 100%;
+    }
+    input[type="file"] {
+      padding: 5px;
+    }
+    button {
+      margin-top: 20px;
+      background-color: #083b6b;
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #0a4f94;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: #444;
+      margin-top: 40px;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="Tanza Logo">
+    <div>
+      <h1>MUNICIPALITY OF TANZA</h1>
+      <p>Official Website of the Municipal Government of Tanza<br>Province of Cavite</p>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="apply.html">Apply Franchise</a>
+    <a href="renew.html">Renew Franchise</a>
+    <a href="complaints.html">Complaints</a>
+    <a href="toda.html">TODA Dashboard</a>
+    <a href="municipal.html">Municipal Dashboard</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Renew Franchise</h2>
+  <p>Please fill out the form below to renew your tricycle franchise. Ensure that all required documents are up to date.</p>
+
+  <form>
+    <label for="franchiseNo">Franchise Number</label>
+    <input type="text" id="franchiseNo" name="franchiseNo" placeholder="Enter your franchise number" required>
+
+    <label for="plateNo">Plate Number</label>
+    <input type="text" id="plateNo" name="plateNo" placeholder="Enter your tricycle plate number" required>
+
+    <label for="ownerName">Owner’s Name</label>
+    <input type="text" id="ownerName" name="ownerName" placeholder="Enter full name" required>
+
+    <label for="expirationDate">Current Expiration Date</label>
+    <input type="date" id="expirationDate" name="expirationDate" required>
+
+    <label for="documents">Upload Required Documents</label>
+    <input type="file" id="documents" name="documents" multiple required>
+
+    <button type="submit">Submit Renewal</button>
+  </form>
+</main>
+
+<footer>
+  © 2025 by LGU TANZA | TricGuard System
+</footer>
+
+</body>
+</html>

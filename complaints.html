@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File a Complaint - Tanza TricGuard</title>
+  <style>
+    :root{
+      --primary:#083b6b;
+      --primary-600:#0a4f94;
+      --accent:#facc15;
+      --bg:#f5f5f5;
+      --muted:#6b7280;
+      --danger:#c53030;
+      --success:#16a34a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial, Helvetica, sans-serif;background:var(--bg);color:#111}
+
+    /* HEADER */
+    header{background:var(--primary);color:#fff;text-align:center;padding:20px 0 56px;position:relative}
+
+    /* NAV */
+    nav{position:absolute;top:10px;right:30px;display:flex;gap:20px;flex-wrap:wrap}
+    nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:bold}
+    nav a:hover{color:var(--accent)}
+
+    /* HEADER CONTENT */
+    .header-content{display:flex;align-items:center;justify-content:center;gap:20px}
+    .header-content img{height:100px}
+    .header-text h1{margin:0;font-size:36px;font-weight:700}
+    .header-text p{margin:6px 0 0 0;font-size:14px;opacity:.95}
+
+    /* MAIN */
+    main{max-width:980px;margin:40px auto;background:#fff;padding:28px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    h2{color:var(--primary);font-size:28px;margin:0 0 16px;text-align:center}
+    .intro{color:#1f2937;margin:0 auto 22px;text-align:center;max-width:760px}
+
+    /* BREADCRUMB */
+    .crumbs{font-size:12px;color:#e5e7eb;position:absolute;left:30px;top:18px}
+    .crumbs a{color:#cfe0ff;text-decoration:none}
+    .crumbs a:hover{color:var(--accent)}
+
+    /* FORM LAYOUT */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .full{grid-column:1/-1}
+    label{display:block;font-weight:700;color:var(--primary);margin:0 0 6px}
+    .hint{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+    input, select, textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
+    textarea{min-height:120px;resize:vertical}
+
+    .inline{display:flex;gap:12px;align-items:center}
+    .inline input[type="checkbox"]{width:auto}
+
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{border:1px solid #e5e7eb;border-radius:999px;padding:6px 10px;font-size:12px;color:#374151;background:#f9fafb}
+
+    /* FILES */
+    .filebox{border:2px dashed #cbd5e1;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+    .previews{display:flex;flex-wrap:wrap;gap:10px}
+    .preview{border:1px solid #e5e7eb;border-radius:8px;padding:6px 8px;font-size:12px}
+
+    /* ACTIONS */
+    .actions{display:flex;gap:12px;justify-content:flex-end;margin-top:6px}
+    button{background:var(--primary);color:#fff;border:none;padding:12px 16px;font-size:15px;border-radius:8px;cursor:pointer;font-weight:700}
+    button:hover{background:var(--primary-600)}
+    .btn-secondary{background:#eef2ff;color:#1e293b}
+    .btn-secondary:hover{background:#e0e7ff}
+
+    .note{background:#fefce8;border:1px solid #fde68a;color:#713f12;padding:12px;border-radius:8px}
+    .success{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:12px;border-radius:8px}
+    .error{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;padding:12px;border-radius:8px}
+
+    /* STATUS BAR */
+    .statusbar{display:flex;gap:8px;align-items:center;margin:8px 0 0}
+    progress{width:240px;height:10px}
+
+    /* FOOTER */
+    footer{background:#fff;text-align:center;padding:15px;font-size:14px;color:#444;margin-top:40px}
+
+    /* RESPONSIVE */
+    @media (max-width:800px){
+      form{grid-template-columns:1fr}
+      nav{right:16px}
+      .crumbs{left:16px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> · <span>Complaints</span>
+    </div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="apply.html">Apply Franchise</a>
+      <a href="renew.html">Renew Franchise</a>
+      <a href="complaints.html" aria-current="page" style="color:var(--accent)">Complaints</a>
+      <a href="toda.html">TODA Dashboard</a>
+      <a href="municipal.html">Municipal Dashboard</a>
+    </nav>
+
+    <div class="header-content">
+      <img src="logo.png" alt="Tanza Logo" />
+      <div class="header-text">
+        <h1>MUNICIPALITY OF TANZA</h1>
+        <p>Official Website of the Municipal Government of Tanza<br />Province of Cavite</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h2>File a Complaint</h2>
+    <p class="intro">Report tricycle-related violations such as overpricing, reckless driving, colorum operations, or out-of-route trips. Your report will be logged and forwarded to the Municipal Tricycle Regulatory Office (MTRO) for action. Fields marked with * are required.</p>
+
+    <div class="note full" style="margin-bottom:18px">
+      <strong>Privacy Notice:</strong> Your information is protected under the Data Privacy Act of 2012 (RA 10173). Contact details are used solely for verification and status updates.
+    </div>
+
+    <form id="complaintForm" novalidate>
+      <!-- Reporter Information -->
+      <div class="full" style="margin-top:-4px"><h3 style="margin:0 0 8px;color:#111">Complainant Information</h3></div>
+      <div>
+        <label for="fullName">Full Name *</label>
+        <input id="fullName" name="fullName" type="text" placeholder="e.g., Juan Dela Cruz" required />
+        <span class="hint">Enter your legal name for verification.</span>
+      </div>
+      <div>
+        <label for="contact">Contact Number *</label>
+        <input id="contact" name="contact" type="tel" inputmode="numeric" placeholder="e.g., 09XXXXXXXXX" pattern="^(\+?63|0)9\d{9}$" required />
+        <span class="hint">Format: 09XXXXXXXXX or +639XXXXXXXXX</span>
+      </div>
+      <div>
+        <label for="email">Email (optional)</label>
+        <input id="email" name="email" type="email" placeholder="e.g., you@example.com" />
+      </div>
+      <div>
+        <label for="barangay">Barangay *</label>
+        <select id="barangay" name="barangay" required>
+          <option value="" selected disabled>Select barangay</option>
+          <option>Amaya I</option><option>Amaya II</option><option>Amaya III</option><option>Amaya IV</option><option>Amaya V</option>
+          <option>Bagtas</option><option>Biga</option><option>Bucal</option><option>Calibuyo</option><option>Capipisa</option>
+          <option>Daang Amaya I</option><option>Daang Amaya II</option><option>Daang Amaya III</option>
+          <option>Julugan I</option><option>Julugan II</option><option>Julugan III</option><option>Julugan IV</option><option>Julugan V</option><option>Julugan VI</option><option>Julugan VII</option><option>Julugan VIII</option>
+          <option>Mulawin</option><option>Paradahan I</option><option>Paradahan II</option><option>Poblacion I</option><option>Poblacion II</option>
+          <option>Sanja Mayor</option><option>Tanauan</option><option>Tres Cruses</option>
+        </select>
+      </div>
+
+      <!-- Incident Details -->
+      <div class="full" style="margin-top:6px"><h3 style="margin:12px 0 8px;color:#111">Incident Details</h3></div>
+      <div>
+        <label for="incidentDate">Date *</label>
+        <input id="incidentDate" name="incidentDate" type="date" required />
+      </div>
+      <div>
+        <label for="incidentTime">Time *</label>
+        <input id="incidentTime" name="incidentTime" type="time" required />
+      </div>
+      <div>
+        <label for="location">Exact Location (Landmark/Street) *</label>
+        <input id="location" name="location" type="text" placeholder="e.g., Along Antero Soriano Hwy near [Landmark]" required />
+      </div>
+      <div>
+        <label for="violation">Violation Type *</label>
+        <select id="violation" name="violation" required>
+          <option value="" disabled selected>Select violation</option>
+          <option>Overpricing / Refusal to give change</option>
+          <option>Reckless driving</option>
+          <option>Colorum (no franchise / expired)</option>
+          <option>Out-of-route operation</option>
+          <option>Discourteous behavior</option>
+          <option>Refusal to convey</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="plateNo">Plate Number</label>
+        <input id="plateNo" name="plateNo" type="text" placeholder="e.g., ABC 1234" />
+        <span class="hint">If available. Helps identify the unit.</span>
+      </div>
+      <div>
+        <label for="franchiseNo">Franchise Number</label>
+        <input id="franchiseNo" name="franchiseNo" type="text" placeholder="e.g., TANZA-TRI-000123" />
+      </div>
+      <div class="full">
+        <label for="details">Narrative Details *</label>
+        <textarea id="details" name="details" placeholder="Describe what happened. Include fare amount, route, and any other details." maxlength="1500" required></textarea>
+        <div class="statusbar"><small id="charCount">0/1500</small></div>
+      </div>
+
+      <!-- Evidence Upload -->
+      <div class="full">
+        <label for="evidence">Upload Evidence (optional)</label>
+        <div class="filebox">
+          <input id="evidence" name="evidence" type="file" accept="image/*,video/*,application/pdf" multiple />
+          <div class="previews" id="previews" aria-live="polite"></div>
+          <span class="hint">You may attach photos, videos, or PDFs. Max 10 files, up to 25MB each (enforced on submit).</span>
+        </div>
+      </div>
+
+      <!-- Consent & Captcha Placeholder -->
+      <div class="full inline">
+        <input type="checkbox" id="consent" required />
+        <label for="consent" style="margin:0;font-weight:400;color:#111">I affirm that the information provided is true and correct to the best of my knowledge and I consent to its processing for investigation.</label>
+      </div>
+      <div class="full">
+        <div class="chips" aria-label="Tips">
+          <span class="chip">Tip: Clear photos of plate or sidecar stickers help.</span>
+          <span class="chip">Tip: Include exact fare and route.</span>
+          <span class="chip">Tip: Add date & time if visible in screenshots.</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="full actions">
+        <a class="btn-secondary" role="button" href="track.html" style="text-decoration:none;padding:12px 16px;border-radius:8px;border:1px solid #cbd5e1">Track Complaint</a>
+        <button type="reset" class="btn-secondary">Clear Form</button>
+        <button type="submit">Submit Complaint</button>
+      </div>
+
+      <!-- Feedback area -->
+      <div class="full" id="feedback" style="display:none"></div>
+    </form>
+
+    <!-- Service Levels -->
+    <section class="full" style="margin-top:28px">
+      <h3 style="margin:0 0 10px;color:#111">What happens next?</h3>
+      <ol style="margin:0 0 0 18px;line-height:1.6">
+        <li>You receive a <strong>tracking number</strong> on successful submission.</li>
+        <li>MTRO reviews your report and may contact you for <strong>verification</strong>.</li>
+        <li>Verified cases proceed to <strong>investigation</strong> and coordination with the concerned TODA.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>© 2025 by LGU TANZA | TricGuard System</footer>
+
+  <script>
+    // Limit files and show simple previews (names only for accessibility)
+    const evidenceInput = document.getElementById('evidence');
+    const previews = document.getElementById('previews');
+    evidenceInput?.addEventListener('change', () => {
+      previews.innerHTML = '';
+      const files = Array.from(evidenceInput.files || []);
+      const MAX_FILES = 10, MAX_MB = 25;
+      let over = false;
+      files.slice(0, MAX_FILES).forEach(f => {
+        if (f.size > MAX_MB * 1024 * 1024) over = true;
+        const div = document.createElement('div');
+        div.className = 'preview';
+        div.textContent = f.name + ' (' + Math.round(f.size/1024) + ' KB)';
+        previews.appendChild(div);
+      });
+      if (files.length > MAX_FILES){
+        const warn = document.createElement('div');
+        warn.className = 'error';
+        warn.textContent = `You selected ${files.length} files. Only the first ${MAX_FILES} will be kept.`;
+        previews.appendChild(warn);
+      }
+      if (over){
+        const warn = document.createElement('div');
+        warn.className = 'error';
+        warn.textContent = 'One or more files exceed 25MB. Please choose smaller files.';
+        previews.appendChild(warn);
+      }
+    });
+
+    // Character counter for details
+    const details = document.getElementById('details');
+    const charCount = document.getElementById('charCount');
+    details?.addEventListener('input', () => {
+      charCount.textContent = `${details.value.length}/1500`;
+    });
+
+    // Prefill date/time to now (local)
+    const d = document.getElementById('incidentDate');
+    const t = document.getElementById('incidentTime');
+    if (d && !d.value){
+      const now = new Date();
+      d.value = now.toISOString().slice(0,10);
+      t.value = now.toTimeString().slice(0,5);
+    }
+
+    // Simple submission handler (no backend): generate tracking number and store to localStorage
+    const form = document.getElementById('complaintForm');
+    const feedback = document.getElementById('feedback');
+
+    function genTracking(){
+      const now = new Date();
+      const y = String(now.getFullYear()).slice(2);
+      const mm = String(now.getMonth()+1).padStart(2,'0');
+      const dd = String(now.getDate()).padStart(2,'0');
+      const rnd = Math.random().toString(36).slice(2,7).toUpperCase();
+      return `TG-${y}${mm}${dd}-${rnd}`;
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Basic HTML5 validation check
+      if (!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+
+      // Extra validate contact pattern
+      const contact = document.getElementById('contact');
+      const phoneOk = new RegExp(contact.getAttribute('pattern')).test(contact.value);
+      if (!phoneOk){
+        contact.setCustomValidity('Please enter a valid PH mobile number.');
+        form.reportValidity();
+        contact.setCustomValidity('');
+        return;
+      }
+
+      // Enforce file size limits
+      const files = Array.from(evidenceInput.files || []);
+      const tooBig = files.some(f => f.size > 25 * 1024 * 1024);
+      if (tooBig){
+        alert('One or more files exceed 25MB. Please choose smaller files.');
+        return;
+      }
+
+      const tracking = genTracking();
+
+      const payload = {
+        tracking,
+        ts: new Date().toISOString(),
+        fullName: form.fullName.value.trim(),
+        contact: form.contact.value.trim(),
+        email: form.email.value.trim(),
+        barangay: form.barangay.value,
+        incidentDate: form.incidentDate.value,
+        incidentTime: form.incidentTime.value,
+        location: form.location.value.trim(),
+        violation: form.violation.value,
+        plateNo: form.plateNo.value.trim(),
+        franchiseNo: form.franchiseNo.value.trim(),
+        details: form.details.value.trim(),
+        attachments: files.map(f => ({name:f.name,size:f.size,type:f.type})) // metadata only
+      };
+
+      // Save locally so Track page (future) can read it
+      try{
+        const key = 'tricguard_complaints';
+        const existing = JSON.parse(localStorage.getItem(key) || '[]');
+        existing.push(payload);
+        localStorage.setItem(key, JSON.stringify(existing));
+      }catch(err){
+        console.warn('Local storage failed:', err);
+      }
+
+      // UI feedback
+      feedback.style.display = 'block';
+      feedback.className = 'full success';
+      feedback.innerHTML = `✔ Complaint submitted successfully. Your tracking number is <strong>${tracking}</strong>. <a href="track.html">Track status</a>.`;
+
+      // Scroll to feedback and reset non-critical fields
+      window.scrollTo({top: feedback.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth'});
+      form.reset();
+      previews.innerHTML='';
+      charCount.textContent='0/1500';
+
+      // Keep date/time to now again
+      if (d) d.value = new Date().toISOString().slice(0,10);
+      if (t) t.value = new Date().toTimeString().slice(0,5);
+    });
+  </script>
+</body>
+</html>
